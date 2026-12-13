@@ -1,0 +1,1 @@
+{"Migrating-From-Dotnet-Framework-To-Modern-Dotnet":{"author":"Mark Davis","date":"2026-12-13","description":"A practical migration path from .NET Framework to modern .NET: inventory first, separate business logic from the framework, move in stages, and keep the old system running until the new one earns trust.","tags":[".NET","migration","modernization"]}}

@@ -1,0 +1,25 @@
+<div class="contact-grid">
+  <div class="contact-form-wrapper">
+    <form action="{{ site.data.site.formspree }}" method="POST">
+      <div class="form-group">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" required placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" required placeholder="your@email.gov">
+      </div>
+      <div class="form-group">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us about your legacy system or modernization needs..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+  <div class="contact-direct">
+    <h3>Let's Talk</h3>
+    <p class="contact-note">Fill out the form and we'll get back to you within one business day.</p>
+    <p class="contact-note">Based in Eugene, Oregon.<br>Remote-capable. Government-experienced.</p>
+    <p class="contact-note">Prefer email? <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+  </div>
+</div>

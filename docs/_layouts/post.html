@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign ptitle = page.title | default: "" %}
+  {% assign fulltitle = ptitle | append: " · " | append: site.title %}
+  <title>{{ fulltitle }}</title>
+  {% include head.html title=fulltitle %}
+</head>
+<body class="interior">
+  {% include nav.html %}
+  <main class="page container" id="content">
+    <article>
+      {% assign key = page.name | replace: ".md", "" %}
+      {% assign bmeta = site.data.blog[key] %}
+      {% if bmeta %}<p class="post-meta">{{ bmeta.date | date: "%B %-d, %Y" }} · {{ bmeta.author }}</p>{% endif %}
+      {{ content }}
+      <p class="post-footer"><a href="{{ '/Blog.html' | relative_url }}">← More on modernizing .NET</a> · <a href="{{ '/Contact.html' | relative_url }}">Talk to us about your migration</a></p>
+    </article>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

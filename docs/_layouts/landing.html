@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }} — .NET Modernization for Government</title>
+  {% include head.html title="Dark Matter Consulting — .NET Modernization for Government" %}
+</head>
+<body class="home">
+  {% include nav.html %}
+
+  <section class="hero">
+    <div class="hero-content">
+      <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Dark Matter Consulting" class="hero-logo">
+      <div class="hero-intro">{{ "Home.md" | wiki_body: "strip_title" }}</div>
+      <a href="{{ '/Contact.html' | relative_url }}" class="btn btn-primary">Let's Talk</a>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2>What We Do</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3><a href="{{ '/Services/Ai-Assisted-Modernization.html' | relative_url }}">AI-Assisted Modernization</a></h3>
+          <p>Experienced engineers using modern AI tools to dramatically reduce the cost of modernizing legacy systems: discovery, documentation, and rewriting of old code, in any language, even MS Access.</p>
+        </div>
+        <div class="service-card">
+          <h3><a href="{{ '/Services/Legacy-Net-Modernization.html' | relative_url }}">Legacy .NET Modernization</a></h3>
+          <p>We extract the business logic from aging .NET Framework, VB6, and legacy apps and deliver modern, maintainable Blazor WebAssembly applications.</p>
+        </div>
+        <div class="service-card">
+          <h3><a href="{{ '/Services/Azure-Migration.html' | relative_url }}">Azure Cloud Migration</a></h3>
+          <p>Move your on-premise .NET applications to Azure: serverless, containerized, or hybrid. We right-size infrastructure for government budgets.</p>
+        </div>
+        <div class="service-card">
+          <h3><a href="{{ '/Services/Team-Enablement.html' | relative_url }}">Team Enablement</a></h3>
+          <p>We don't just deliver software. We work alongside your agency's team, transfer knowledge, and leave you with the skills and tools to own your modernized system.</p>
+        </div>
+      </div>
+      <p class="section-more"><a href="{{ '/Services.html' | relative_url }}">All services →</a></p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <h2>About Us</h2>
+      {{ "About.md" | wiki_body: "strip_title" }}
+      <p class="section-more"><a href="{{ '/Blog.html' | relative_url }}">Read our notes on modernizing .NET →</a></p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2>What Clients Say</h2>
+      {{ "Testimonials.md" | wiki_body: "strip_title" }}
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container contact-container">
+      <h2>Get In Touch</h2>
+      <p class="contact-intro">Ready to modernize a legacy system? We'd love to hear about your project.</p>
+      {% include contact-form.html %}
+    </div>
+  </section>
+
+  {% include footer.html %}
+</body>
+</html>
