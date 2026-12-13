@@ -57,6 +57,19 @@
     </div>
   </section>
 
+  {% assign bp = site.pages | where: "dir", "/Blog/" | first %}
+  {% if bp %}
+  <section class="section section-light">
+    <div class="container">
+      <h2>From the Blog: Modernizing .NET</h2>
+      <h3>{{ bp | wiki_title }}</h3>
+      {% assign btext = bp | wiki_body: "strip_title" %}
+      <p>{{ btext | strip_html | normalize_whitespace | truncatewords: 70 }}</p>
+      <p><a class="btn" href="{{ bp.url | relative_url }}">Read the post</a></p>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="section section-dark">
     <div class="container contact-container">
       <h2>Get In Touch</h2>

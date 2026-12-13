@@ -1,3 +1,5 @@
+[Home](Home.md) / Blog <!-- wikidown:breadcrumb -->
+
 # Modernizing .NET: Notes from the Work
 
 Practical notes on moving legacy applications to modern .NET, from a team that does it for county, state, and nonprofit clients.

@@ -1,6 +1,7 @@
+[Home](../Home.md) / [Services](../Services.md) / Team Enablement <!-- wikidown:breadcrumb -->
+
 # Team Enablement
 
-[Services](../Services.md)
 
 We don't just deliver software. We work alongside your agency's team, transfer knowledge, and leave you with the skills and tools to own your modernized system.
 

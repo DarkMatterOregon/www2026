@@ -42,9 +42,9 @@ jobs:
             --base-url / \
             --title "Dark Matter Consulting" \
             --clean --root docs
-          echo "darkmatter.consulting" > ./_site/CNAME
+          # CNAME and robots.txt live in docs/ and are copied by the export.
 
-      - name: Generate sitemap.xml and robots.txt
+      - name: Generate sitemap.xml
         run: |
           python3 << 'PYEOF'
           import glob, os, datetime
@@ -71,8 +71,6 @@ jobs:
                   out.write(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod>"
                             f"<changefreq>monthly</changefreq><priority>{pri}</priority></url>\n")
               out.write("</urlset>\n")
-          with open("./_site/robots.txt", "w") as out:
-              out.write("User-agent: *\nAllow: /\n\nSitemap: https://darkmatter.consulting/sitemap.xml\n")
           print(f"sitemap: {len(urls)} urls")
           PYEOF
 

@@ -1,6 +1,7 @@
+[Home](../Home.md) / [Blog](../Blog.md) / Migrating From Dotnet Framework To Modern Dotnet <!-- wikidown:breadcrumb -->
+
 # Migrating from .NET Framework to Modern .NET
 
-[Blog](../Blog.md)
 
 .NET Framework is in maintenance. It still gets security fixes, but it will never get another feature, and every year the tooling, libraries, and hiring pool move further toward modern .NET. If your agency runs a Framework application that people depend on, the question is not whether to move. It is how to move without breaking the thing everyone depends on.
 
