@@ -5,6 +5,7 @@
 {% assign og_title = include.title | default: site.title %}
 <meta name="description" content="{{ desc | escape }}">
 <meta name="author" content="Dark Matter Consulting">
+  <link rel="alternate" type="application/rss+xml" title="Dark Matter Consulting — Modernizing .NET Blog" href="{{ '/feed.xml' | relative_url }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if bmeta %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
