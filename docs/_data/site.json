@@ -1,1 +1,30 @@
-{"email":"info@darkmatter.consulting","formspree":"https://formspree.io/f/mdalpbna","github":"https://github.com/DarkMatterOregon","location":"Eugene, Oregon","nav":[{"title":"Home","url":"/"},{"title":"Services","url":"/Services.html"},{"title":"About","url":"/About.html"},{"title":"Blog","url":"/Blog.html"},{"title":"Contact","url":"/Contact.html"}]}
+{
+  "email": "info@darkmatter.consulting",
+  "github": "https://github.com/DarkMatterOregon",
+  "location": "Eugene, Oregon",
+  "nav": [
+    {
+      "title": "Home",
+      "url": "/"
+    },
+    {
+      "title": "Services",
+      "url": "/Services.html"
+    },
+    {
+      "title": "About",
+      "url": "/About.html"
+    },
+    {
+      "title": "Blog",
+      "url": "/Blog.html"
+    },
+    {
+      "title": "Contact",
+      "url": "/Contact.html"
+    }
+  ],
+  "google_form": "https://docs.google.com/forms/d/e/1FAIpQLSc6chmDIdqUBrrzXxFhsaEPWxq9pHWvMzJppSkmYap1M01t8w/viewform",
+  "google_form_embed": "https://docs.google.com/forms/d/e/1FAIpQLSc6chmDIdqUBrrzXxFhsaEPWxq9pHWvMzJppSkmYap1M01t8w/viewform?embedded=true",
+  "google_form_edit": "https://docs.google.com/forms/d/18mTq8UFDI2rBoutwgV6yxWZkhh99s8aSQiXqKORH73Y/edit"
+}
