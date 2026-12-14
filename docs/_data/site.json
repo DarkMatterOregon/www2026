@@ -24,7 +24,5 @@
       "url": "/Contact.html"
     }
   ],
-  "google_form": "https://docs.google.com/forms/d/e/1FAIpQLSc6chmDIdqUBrrzXxFhsaEPWxq9pHWvMzJppSkmYap1M01t8w/viewform",
-  "google_form_embed": "https://docs.google.com/forms/d/e/1FAIpQLSc6chmDIdqUBrrzXxFhsaEPWxq9pHWvMzJppSkmYap1M01t8w/viewform?embedded=true",
-  "google_form_edit": "https://docs.google.com/forms/d/18mTq8UFDI2rBoutwgV6yxWZkhh99s8aSQiXqKORH73Y/edit"
+  "formspree": "https://formspree.io/f/mdalpbna"
 }

@@ -1,8 +1,25 @@
-<section class="section" id="contact" aria-label="Contact Dark Matter Consulting">
-  <div class="wrap">
-    <h2>Start the Conversation</h2>
-    <p>Tell us about your system or modernization needs. We reply to every message. Prefer email? <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>.</p>
-    <iframe src="{{ site.data.site.google_form_embed }}" width="100%" height="980" style="border:0;max-width:760px" loading="lazy" title="Contact Dark Matter Consulting form">Loading form…</iframe>
-    <p><a href="{{ site.data.site.google_form }}">Open the contact form in a new tab</a></p>
+<div class="contact-grid">
+  <div class="contact-form-wrapper">
+    <form action="{{ site.data.site.formspree }}" method="POST">
+      <div class="form-group">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" required placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" required placeholder="your@email.gov">
+      </div>
+      <div class="form-group">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us about your legacy system or modernization needs..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
   </div>
-</section>
+  <div class="contact-direct">
+    <h3>Let's Talk</h3>
+    <p class="contact-note">Fill out the form and we'll get back to you within one business day.</p>
+    <p class="contact-note">Based in Eugene, Oregon.<br>Remote-capable. Government-experienced.</p>
+    <p class="contact-note">Prefer email? <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+  </div>
+</div>
