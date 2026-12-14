@@ -99,6 +99,13 @@ jobs:
               out.write("<description>Practical notes on moving legacy applications to modern .NET, from Dark Matter Consulting in Eugene, Oregon.</description>\n")
               for d, slug, meta, pub in items:
                   title = slug.replace("-", " ")
+              try:
+                  for line in open(f"docs/Blog/{slug}.md"):
+                      if line.startswith("# "):
+                          title = line[2:].strip()
+                          break
+              except FileNotFoundError:
+                  pass
                   out.write("<item>\n")
                   out.write(f"<title>{html.escape(title)}</title>\n")
                   out.write(f"<link>{base}/Blog/{slug}.html</link>\n")
