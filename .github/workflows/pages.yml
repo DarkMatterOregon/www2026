@@ -88,17 +88,7 @@ jobs:
           for slug, meta in posts.items():
               d = datetime.date.fromisoformat(meta["date"])
               pub = email.utils.format_datetime(datetime.datetime(d.year, d.month, d.day, 14, 0, tzinfo=datetime.timezone.utc))
-              items.append((d, slug, meta, pub))
-          items.sort(reverse=True)
-          with open("./_site/feed.xml", "w") as out:
-              out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
-              out.write('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n')
-              out.write("<title>Dark Matter Consulting — Modernizing .NET</title>\n")
-              out.write(f"<link>{base}/Blog.html</link>\n")
-              out.write(f'<atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>\n')
-              out.write("<description>Practical notes on moving legacy applications to modern .NET, from Dark Matter Consulting in Eugene, Oregon.</description>\n")
-              for d, slug, meta, pub in items:
-                  title = slug.replace("-", " ")
+              title = slug.replace("-", " ")
               try:
                   for line in open(f"docs/Blog/{slug}.md"):
                       if line.startswith("# "):
@@ -106,6 +96,16 @@ jobs:
                           break
               except FileNotFoundError:
                   pass
+              items.append((d, slug, meta, pub, title))
+          items.sort(key=lambda t: t[0], reverse=True)
+          with open("./_site/feed.xml", "w") as out:
+              out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              out.write('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n')
+              out.write("<title>Dark Matter Consulting \u2014 Modernizing .NET</title>\n")
+              out.write(f"<link>{base}/Blog.html</link>\n")
+              out.write(f'<atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>\n')
+              out.write("<description>Practical notes on moving legacy applications to modern .NET, from Dark Matter Consulting in Eugene, Oregon.</description>\n")
+              for d, slug, meta, pub, title in items:
                   out.write("<item>\n")
                   out.write(f"<title>{html.escape(title)}</title>\n")
                   out.write(f"<link>{base}/Blog/{slug}.html</link>\n")
