@@ -1,0 +1,16 @@
+{% assign cfg = site.data.site %}
+<header class="site-header">
+  <nav class="nav-container" aria-label="Main">
+    <a href="{{ '/' | relative_url }}" class="nav-logo">
+      <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Dark Matter Consulting">
+    </a>
+    <ul class="nav-links">
+      {% for item in cfg.nav %}
+        {% assign active = false %}
+        {% if item.url == page.url %}{% assign active = true %}
+        {% elsif item.url != "/" and page.url contains item.url %}{% assign active = true %}{% endif %}
+      <li><a href="{{ item.url | relative_url }}"{% if item.title == "Contact" %} class="nav-cta"{% elsif active %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

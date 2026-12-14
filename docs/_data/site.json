@@ -1,0 +1,28 @@
+{
+  "email": "info@darkmatter.consulting",
+  "github": "https://github.com/DarkMatterOregon",
+  "location": "Eugene, Oregon",
+  "nav": [
+    {
+      "title": "Home",
+      "url": "/"
+    },
+    {
+      "title": "Services",
+      "url": "/Services.html"
+    },
+    {
+      "title": "About",
+      "url": "/About.html"
+    },
+    {
+      "title": "Blog",
+      "url": "/Blog.html"
+    },
+    {
+      "title": "Contact",
+      "url": "/Contact.html"
+    }
+  ],
+  "formspree": "https://formspree.io/f/mdalpbna"
+}

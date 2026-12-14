@@ -1,0 +1,84 @@
+name: Publish site to GitHub Pages
+
+# Renders docs/ with `wikidown export-html` and deploys to GitHub Pages.
+# Settings -> Pages -> Source must be "GitHub Actions".
+# After the export, sitemap.xml and robots.txt are generated from the
+# exported pages, so every new page (including blog posts) is indexed
+# automatically with no hand-maintained list.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install wikidown
+        run: curl -fsSL https://wikidown.org/install.sh | sh
+
+      - name: Export site to static HTML
+        run: |
+          export PATH="$HOME/.wikidown/bin:$PATH"
+          wikidown export-html --output ./_site \
+            --base-url / \
+            --title "Dark Matter Consulting" \
+            --clean --root docs
+          # CNAME and robots.txt live in docs/ and are copied by the export.
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 << 'PYEOF'
+          import glob, os, datetime
+          base = "https://darkmatter.consulting"
+          today = datetime.date.today().isoformat()
+          urls = []
+          for f in sorted(glob.glob("./_site/**/*.html", recursive=True)):
+              rel = os.path.relpath(f, "./_site").replace(os.sep, "/")
+              if rel == "Home.html":
+                  continue  # duplicate of the root page (/)
+              if rel == "index.html":
+                  loc, pri = base + "/", "1.0"
+              elif rel.endswith("/index.html"):
+                  loc, pri = base + "/" + rel[: -len("index.html")], "0.8"
+              else:
+                  loc, pri = base + "/" + rel, "0.8"
+              if rel.startswith("Blog/"):
+                  pri = "0.7"
+              urls.append((loc, pri))
+          with open("./_site/sitemap.xml", "w") as out:
+              out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              out.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for loc, pri in urls:
+                  out.write(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod>"
+                            f"<changefreq>monthly</changefreq><priority>{pri}</priority></url>\n")
+              out.write("</urlset>\n")
+          print(f"sitemap: {len(urls)} urls")
+          PYEOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

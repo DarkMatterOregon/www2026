@@ -1,0 +1,22 @@
+# Site configuration, rendered by `wikidown export-html` (not Jekyll).
+# Deployed by .github/workflows/pages.yml; GitHub Settings -> Pages ->
+# Source must be "GitHub Actions".
+#
+# Preview locally:
+#   wikidown export-html --output _site --clean --root docs
+
+title: "Dark Matter Consulting"
+description: "Eugene, Oregon senior .NET engineers helping government agencies and companies with an investment in .NET get off .NET Framework and modernize. 20+ years experience. Blazor, Azure, AI-assisted modernization."
+url: "https://darkmatter.consulting"
+favicon: /assets/icons/favicon.ico
+repository_url: https://github.com/DarkMatterOregon/www2026
+
+# Home is the site root (index.html) with the landing layout.
+# Blog posts use the post layout; everything else uses wikidown.html.
+wikidown:
+  root_page: /Home
+  layouts:
+    /Home: landing
+    /Blog/*: post
+
+markdown: kramdown
