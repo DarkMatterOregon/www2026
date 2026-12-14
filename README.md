@@ -43,3 +43,14 @@ Blog topic: modernizing .NET.
    the new post's `<title>` and meta description in the output.
 
 Posts use the `post` layout automatically (`/Blog/*` in `_config.yml`).
+
+## Contact form
+
+A Google Form ("Contact Dark Matter Consulting") owned by the Dark Matter
+Google Workspace (mark@darkmatter.consulting), open to anyone with the link,
+with new-response email notifications on for the owner. The respondent, embed,
+and edit links live in `docs/_data/site.json` (`google_form`,
+`google_form_embed`, `google_form_edit`); `docs/_includes/contact-form.html`
+embeds it on the landing page and the Contact page. To change questions, edit
+the form at the edit link — the site needs no change. (This replaced the
+third-party Formspree form from the Blazor build on 2026-12-14.)
