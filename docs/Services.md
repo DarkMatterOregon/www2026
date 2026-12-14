@@ -2,7 +2,7 @@
 
 # Services
 
-What we do for county, state, and nonprofit agencies:
+What we do for government agencies and companies with an investment in .NET:
 
 - [AI-Assisted Modernization](Services/Ai-Assisted-Modernization.md) — experienced engineers using modern AI tools to cut the cost of modernizing legacy systems.
 - [Legacy .NET Modernization](Services/Legacy-Net-Modernization.md) — business logic extracted from aging .NET Framework, VB6, and legacy apps, delivered as modern, maintainable .NET applications.

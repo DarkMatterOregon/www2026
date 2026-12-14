@@ -6,7 +6,7 @@
 #   wikidown export-html --output _site --clean --root docs
 
 title: "Dark Matter Consulting"
-description: "Eugene, Oregon senior .NET engineers specializing in modernizing legacy applications for county, state, and nonprofit agencies. 20+ years experience. Blazor, Azure, AI-assisted modernization."
+description: "Eugene, Oregon senior .NET engineers helping government agencies and companies with an investment in .NET get off .NET Framework and modernize. 20+ years experience. Blazor, Azure, AI-assisted modernization."
 url: "https://darkmatter.consulting"
 favicon: /assets/icons/favicon.ico
 repository_url: https://github.com/DarkMatterOregon/www2026

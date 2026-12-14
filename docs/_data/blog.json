@@ -1,1 +1,23 @@
-{"Migrating-From-Dotnet-Framework-To-Modern-Dotnet":{"author":"Mark Davis","date":"2026-12-13","description":"A practical migration path from .NET Framework to modern .NET: inventory first, separate business logic from the framework, move in stages, and keep the old system running until the new one earns trust.","tags":[".NET","migration","modernization"]}}
+{
+  "NemesIIS-Was-The-Wake-Up-Call": {
+    "date": "2026-12-14",
+    "author": "Mark Davis",
+    "description": "NemesIIS (CVE-2026-142748), the critical .NET Framework RCE patched December 8, 2026 and already under active exploitation: what to patch and check now, and why the real answer is modernizing to modern .NET.",
+    "tags": [
+      ".NET Framework",
+      "security",
+      "NemesIIS",
+      "modernization"
+    ]
+  },
+  "Migrating-From-Dotnet-Framework-To-Modern-Dotnet": {
+    "author": "Mark Davis",
+    "date": "2026-12-13",
+    "description": "A practical migration path from .NET Framework to modern .NET: inventory first, separate business logic from the framework, move in stages, and keep the old system running until the new one earns trust.",
+    "tags": [
+      ".NET",
+      "migration",
+      "modernization"
+    ]
+  }
+}
