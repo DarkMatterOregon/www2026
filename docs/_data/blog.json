@@ -2,7 +2,7 @@
     "Scan-Your-Projects-For-Nuget-Vulnerabilities": {
         "date": "2026-12-15",
         "author": "Mark Davis",
-        "description": "NuGet publishes CVE data for packages, and the .NET SDK scans your projects against it with one command. Put a Muse scheduled task on it and get a weekly report of what is new.",
+        "description": "NuGet publishes CVE data for packages, and the .NET SDK scans your projects against it with one command. Put a scheduled task on it (Claude, Muse, or ChatGPT) and get a weekly report of what is new.",
         "tags": [
             "NuGet",
             "security",

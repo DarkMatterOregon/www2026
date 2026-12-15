@@ -32,11 +32,11 @@ The same scan works wherever your code lives:
 - **In Azure DevOps**, as a step in a pipeline, so a build tells you when a new advisory lands against something you ship.
 - **On GitHub**, where Dependabot watches your packages and opens the alert, and often the pull request, for you. Azure DevOps has no built-in equivalent, which is why the command-line scan in a pipeline matters there.
 
-## Put Muse on it with a scheduled task
+## Put a scheduled task on it
 
 Running the command is easy. Remembering to run it across every repo, every week, is the part humans are bad at. That is a scheduled task's job.
 
-Muse lets you schedule a task in plain language. Mine says, in effect:
+I run this with Claude scheduled tasks at work. The task is written in plain language and says, in effect:
 
 > Once a week, for each of my project repos: pull the latest code, run `dotnet list package --vulnerable --include-transitive` on each solution, and report only what is new or changed since last time, grouped by severity, with the advisory link for each finding. If nothing is new, say so in one line.
 
@@ -47,6 +47,16 @@ A few things I have learned running it:
 - **Report changes, not the full list.** A long report that repeats last week's findings gets ignored. New findings get fixed.
 - **Severity first.** Critical and high get scheduled. Moderate and low go on the backlog with everything else.
 - **Transitive findings need a decision.** Sometimes the fix is updating the direct package that pulls the vulnerable one in. Sometimes there is no fixed version yet, and the right answer is to note it and watch. The scan finds them; the judgment is still yours.
+
+## Muse, Claude, and ChatGPT: what differs
+
+The prompt above ports to any of the assistants, but this job has one hard requirement: something has to actually run the scan command against your real code. That is where the three differ.
+
+- **Claude** is what I use at work. A scheduled task in Claude Code runs where your code is, on your workstation or against a repo it can pull, and it has shell access, so it runs `dotnet list package` itself. Because it is an agent and not just a reminder, it can also do the next step when you let it: bump the package version, run the build and the tests, and open a pull request for the fix.
+- **Muse** works the same way for my own projects, and it is what keeps the Dark Matter repos scanned. The scheduled task pulls each repo, runs the scan, and the report lands in my chat on schedule. Same pattern, same prompt, different assistant.
+- **ChatGPT** can schedule tasks too, but its tasks run as prompts in the cloud. It can remind you on schedule, and connected to GitHub it can discuss what is in a repo, but it cannot execute `dotnet list package` on your machine or in your pipeline. For this job, ChatGPT is the reminder layer. The scan still has to happen somewhere else, locally or in CI, and ChatGPT can only work with results something else produced.
+
+The practical rule: pick the assistant that can run commands where your code lives, and let the others do the jobs they are good at. The wording of the task is the easy part, and it moves between all three unchanged.
 
 ## Why this matters
 
