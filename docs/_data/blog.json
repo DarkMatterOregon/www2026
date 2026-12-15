@@ -1,23 +1,35 @@
 {
-  "NemesIIS-Was-The-Wake-Up-Call": {
-    "date": "2026-12-14",
-    "author": "Mark Davis",
-    "description": "NemesIIS (CVE-2026-142748), the critical .NET Framework RCE patched Dec 8, 2026 and already exploited: what to patch now, and why the answer is modern .NET.",
-    "tags": [
-      ".NET Framework",
-      "security",
-      "NemesIIS",
-      "modernization"
-    ]
-  },
-  "Migrating-From-Dotnet-Framework-To-Modern-Dotnet": {
-    "author": "Mark Davis",
-    "date": "2026-12-13",
-    "description": "A practical path from .NET Framework to modern .NET: inventory first, separate business logic from the framework, move in stages, keep the old system running.",
-    "tags": [
-      ".NET",
-      "migration",
-      "modernization"
-    ]
-  }
+    "Scan-Your-Projects-For-Nuget-Vulnerabilities": {
+        "date": "2026-12-15",
+        "author": "Mark Davis",
+        "description": "NuGet publishes CVE data for packages, and the .NET SDK scans your projects against it with one command. Put a Muse scheduled task on it and get a weekly report of what is new.",
+        "tags": [
+            "NuGet",
+            "security",
+            "CVE",
+            "automation",
+            ".NET"
+        ]
+    },
+    "NemesIIS-Was-The-Wake-Up-Call": {
+        "date": "2026-12-14",
+        "author": "Mark Davis",
+        "description": "NemesIIS (CVE-2026-142748), the critical .NET Framework RCE patched Dec 8, 2026 and already exploited: what to patch now, and why the answer is modern .NET.",
+        "tags": [
+            ".NET Framework",
+            "security",
+            "NemesIIS",
+            "modernization"
+        ]
+    },
+    "Migrating-From-Dotnet-Framework-To-Modern-Dotnet": {
+        "author": "Mark Davis",
+        "date": "2026-12-13",
+        "description": "A practical path from .NET Framework to modern .NET: inventory first, separate business logic from the framework, move in stages, keep the old system running.",
+        "tags": [
+            ".NET",
+            "migration",
+            "modernization"
+        ]
+    }
 }
